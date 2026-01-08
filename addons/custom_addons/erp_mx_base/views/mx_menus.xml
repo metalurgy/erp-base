@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Root menu under Settings -->
+  <menuitem id="menu_mx_root"
+            name="México"
+            parent="base.menu_config"
+            sequence="90"/>
+
+  <!-- Catalogs submenu -->
+  <menuitem id="menu_mx_catalogs"
+            name="Catálogos"
+            parent="erp_mx_base.menu_mx_root"
+            sequence="10"/>
+
+  <!-- Actions -->
+  <record id="action_mx_fiscal_regime" model="ir.actions.act_window">
+    <field name="name">Regímenes Fiscales (SAT)</field>
+    <field name="res_model">erp.mx.fiscal.regime</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+
+  <record id="action_mx_cfdi_use" model="ir.actions.act_window">
+    <field name="name">Uso CFDI (SAT)</field>
+    <field name="res_model">erp.mx.cfdi.use</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+
+  <!-- Menu items -->
+  <menuitem id="menu_mx_fiscal_regime"
+            name="Regímenes Fiscales"
+            parent="erp_mx_base.menu_mx_catalogs"
+            action="erp_mx_base.action_mx_fiscal_regime"
+            sequence="10"/>
+
+  <menuitem id="menu_mx_cfdi_use"
+            name="Uso CFDI"
+            parent="erp_mx_base.menu_mx_catalogs"
+            action="erp_mx_base.action_mx_cfdi_use"
+            sequence="20"/>
+</odoo>

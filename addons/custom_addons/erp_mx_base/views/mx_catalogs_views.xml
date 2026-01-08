@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Fiscal Regime -->
+  <record id="view_mx_fiscal_regime_tree" model="ir.ui.view">
+    <field name="name">erp.mx.fiscal.regime.tree</field>
+    <field name="model">erp.mx.fiscal.regime</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="code"/>
+        <field name="name"/>
+        <field name="active"/>
+      </tree>
+    </field>
+  </record>
+
+  <record id="view_mx_fiscal_regime_form" model="ir.ui.view">
+    <field name="name">erp.mx.fiscal.regime.form</field>
+    <field name="model">erp.mx.fiscal.regime</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <group>
+            <field name="code"/>
+            <field name="name"/>
+            <field name="active"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- CFDI Use -->
+  <record id="view_mx_cfdi_use_tree" model="ir.ui.view">
+    <field name="name">erp.mx.cfdi.use.tree</field>
+    <field name="model">erp.mx.cfdi.use</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="code"/>
+        <field name="name"/>
+        <field name="active"/>
+      </tree>
+    </field>
+  </record>
+
+  <record id="view_mx_cfdi_use_form" model="ir.ui.view">
+    <field name="name">erp.mx.cfdi.use.form</field>
+    <field name="model">erp.mx.cfdi.use</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <group>
+            <field name="code"/>
+            <field name="name"/>
+            <field name="active"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+</odoo>

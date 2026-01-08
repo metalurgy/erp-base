@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="1">
+
+    <record id="fiscal_regime_601" model="erp.mx.fiscal.regime">
+      <field name="code">601</field>
+      <field name="name">General de Ley Personas Morales</field>
+      <field name="active">True</field>
+    </record>
+
+    <record id="fiscal_regime_605" model="erp.mx.fiscal.regime">
+      <field name="code">605</field>
+      <field name="name">Sueldos y Salarios e Ingresos Asimilados a Salarios</field>
+      <field name="active">True</field>
+    </record>
+
+  </data>
+</odoo>

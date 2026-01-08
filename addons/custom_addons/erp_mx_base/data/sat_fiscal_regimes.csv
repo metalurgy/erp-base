@@ -1,0 +1,3 @@
+id,code,name,active
+erp_mx_base.fiscal_regime_601,601,General de Ley Personas Morales,True
+erp_mx_base.fiscal_regime_605,605,Sueldos y Salarios e Ingresos Asimilados a Salarios,True

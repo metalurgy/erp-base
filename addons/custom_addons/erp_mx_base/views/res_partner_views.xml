@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_partner_form_mx_cfdi" model="ir.ui.view">
+    <field name="name">res.partner.form.mx.cfdi</field>
+    <field name="model">res.partner</field>
+    <field name="inherit_id" ref="base.view_partner_form"/>
+    <field name="arch" type="xml">
+
+      <xpath expr="//sheet/notebook" position="inside">
+        <page string="Mexico (CFDI)">
+          <group>
+            <group>
+              <field name="l10n_mx_rfc"/>
+              <field name="l10n_mx_fiscal_zip"/>
+            </group>
+            <group>
+              <field name="l10n_mx_fiscal_regime_id"/>
+              <field name="l10n_mx_cfdi_use_id"
+                     domain="[('allowed_regime_ids', '=', False), ('allowed_regime_ids', 'in', l10n_mx_fiscal_regime_id)]"/>
+            </group>
+          </group>
+        </page>
+      </xpath>
+
+    </field>
+  </record>
+</odoo>

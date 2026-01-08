@@ -1,0 +1,3 @@
+id,code,name,active
+erp_mx_base.cfdi_use_g01,G01,Adquisición de mercancías,True
+erp_mx_base.cfdi_use_g03,G03,Gastos en general,True
