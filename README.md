@@ -104,7 +104,132 @@ env["erp.mx.fiscal.regime"].search([]).mapped("code")
 env["erp.mx.cfdi.use"].search([]).mapped("code")
 
 
-Resultado esperado:
+
 
 ['601', '605']
 ['G01', 'G03']
+
+## 🚀 Instalación Rápida (Demo)
+
+```bash
+docker compose up -d
+docker compose exec odoo odoo -d beta1 -u erp_mx_base --stop-after-init
+docker compose restart odoo
+Luego accede a:
+
+arduino
+Copiar código
+http://localhost:8069
+🧪 Validación
+Contactos → Crear o editar empresa
+
+Pestaña México (CFDI)
+
+Verificar:
+
+Régimen Fiscal
+
+Uso CFDI
+
+Catálogos visibles y seleccionables
+
+🧠 Roadmap (Próximos Pasos)
+Reglas SAT: Régimen vs Uso CFDI
+
+Validaciones RFC (estructura y longitud)
+
+Configuración fiscal por empresa
+
+CFDI 4.0
+
+Branding (JaSa ERP UI)
+
+Demo comercial para contadores
+
+👥 Autor
+JaSa ERP
+Soluciones ERP para México basadas en Odoo
+
+yaml
+Copiar código
+
+---
+
+# 2️⃣ Guía para Nuevo Desarrollador (Setup Completo)
+---
+
+## 🧑‍💻 Guía de Instalación para Desarrolladores
+
+### Requisitos
+
+- Git
+- Docker Desktop
+- Docker Compose
+- Cuenta GitHub con acceso al repo
+
+---
+
+### 1️⃣ Clonar el repositorio
+
+```bash
+git clone https://github.com/JaSa-ERP/erp-base.git
+cd erp-base
+2️⃣ Levantar el entorno Odoo
+bash
+Copiar código
+docker compose up -d
+Verificar contenedores:
+
+bash
+Copiar código
+docker compose ps
+3️⃣ Instalar el módulo JaSa ERP – Base Fiscal MX
+bash
+Copiar código
+docker compose exec odoo odoo -d beta1 -u erp_mx_base --stop-after-init
+docker compose restart odoo
+4️⃣ Acceso a Odoo
+arduino
+Copiar código
+http://localhost:8069
+Credenciales (demo):
+
+Usuario: admin
+
+Password: admin
+
+5️⃣ Verificación funcional
+Ir a Contactos
+
+Crear una Empresa
+
+Abrir pestaña México (CFDI)
+
+Validar:
+
+RFC
+
+Régimen Fiscal
+
+Uso CFDI
+
+6️⃣ Desarrollo
+Los cambios se hacen en:
+
+bash
+Copiar código
+addons/custom_addons/erp_mx_base/
+Actualizar módulo tras cambios:
+
+bash
+Copiar código
+docker compose exec odoo odoo -d beta1 -u erp_mx_base --stop-after-init
+docker compose restart odoo
+7️⃣ Buenas prácticas
+No subir __pycache__/
+
+No subir .odoo ni data local
+
+Commits pequeños y claros
+
+Todo cambio visible debe verse en UI
