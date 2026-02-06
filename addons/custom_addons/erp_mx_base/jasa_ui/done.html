@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JaSa Fiscal - Listo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+  <div class="max-w-3xl mx-auto px-6 py-12">
+    <a href="/demo/index.html" class="text-slate-300 hover:text-white">← Volver</a>
+
+    <div class="mt-6 rounded-3xl border border-white/10 bg-white/5 p-10 text-center">
+      <div class="mx-auto h-14 w-14 rounded-2xl bg-emerald-500/15 border border-emerald-400/20 flex items-center justify-center text-2xl">✓</div>
+      <h1 class="mt-6 text-2xl font-semibold">Listo</h1>
+      <p class="mt-2 text-slate-300">La ficha fiscal quedó configurada (demo) y JaSa validó la combinación.</p>
+
+      <div id="msg" class="mt-6 hidden rounded-2xl border px-4 py-3 text-sm text-left"></div>
+
+      <div class="mt-8 text-left rounded-3xl border border-white/10 bg-black/30 p-6">
+        <div class="flex items-center justify-between">
+          <div class="text-sm font-semibold">Resumen</div>
+          <div class="text-xs text-slate-400">Demo Chapala</div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+            <div class="text-xs text-slate-400">Tipo</div>
+            <div id="f_personType" class="mt-1 font-semibold">—</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+            <div class="text-xs text-slate-400">RFC</div>
+            <div id="f_rfc" class="mt-1 font-semibold">—</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+            <div class="text-xs text-slate-400">CP fiscal</div>
+            <div id="f_zip" class="mt-1 font-semibold">—</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+            <div class="text-xs text-slate-400">Régimen</div>
+            <div id="f_regime" class="mt-1 font-semibold">—</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-4 md:col-span-2">
+            <div class="text-xs text-slate-400">Uso CFDI</div>
+            <div id="f_cfdiUse" class="mt-1 font-semibold">—</div>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-2xl border border-emerald-400/20 bg-emerald-500/10 p-4 text-sm text-emerald-100">
+          Siguiente paso: conectar catálogos reales y timbrado CFDI. El usuario ya no se equivoca en Régimen ↔ Uso CFDI.
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col md:flex-row justify-center gap-3">
+        <a href="/demo/index.html" class="px-5 py-3 rounded-2xl bg-indigo-500 hover:bg-indigo-400 font-semibold">
+          Ver factura (simulada)
+        </a>
+        <a href="/demo/wizard.html" class="px-5 py-3 rounded-2xl border border-white/15 hover:bg-white/10 font-semibold">
+          Editar ficha
+        </a>
+        <button id="btnReset" class="px-5 py-3 rounded-2xl border border-white/15 hover:bg-white/10 font-semibold">
+          Limpiar demo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'jasa_demo_onboarding';
+
+    const msg = document.getElementById('msg');
+    function showMsg(kind, text) {
+      msg.classList.remove('hidden');
+      msg.textContent = text;
+      msg.className = 'mt-6 rounded-2xl border px-4 py-3 text-sm ' + (
+        kind === 'ok' ? 'border-emerald-400/30 bg-emerald-500/10 text-emerald-100'
+        : kind === 'warn' ? 'border-amber-400/30 bg-amber-500/10 text-amber-100'
+        : 'border-rose-400/30 bg-rose-500/10 text-rose-100'
+      );
+    }
+
+    const REGIME_LABELS = {
+      '601': '601 - General de Ley Personas Morales',
+      '605': '605 - Sueldos y Salarios e Ingresos Asimilados a Salarios',
+      '626': '626 - Régimen Simplificado de Confianza',
+    };
+
+    const CFDI_LABELS = {
+      'G03': 'G03 - Gastos en general',
+      'S01': 'S01 - Sin efectos fiscales',
+      'P01': 'P01 - Por definir',
+    };
+
+    function loadOnboarding() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      try { return JSON.parse(raw); } catch { return null; }
+    }
+
+    const data = loadOnboarding();
+    if (!data) {
+      showMsg('warn', 'No hay datos de demo guardados. Inicia el demo desde “Editar ficha”.');
+    } else {
+      document.getElementById('f_personType').textContent =
+        data.personType === 'moral' ? 'Persona moral' : 'Persona física';
+      document.getElementById('f_rfc').textContent = data.rfc || '—';
+      document.getElementById('f_zip').textContent = data.zip || '—';
+      document.getElementById('f_regime').textContent = REGIME_LABELS[data.regimeId] || (data.regimeId || '—');
+      document.getElementById('f_cfdiUse').textContent = CFDI_LABELS[data.cfdiUseId] || (data.cfdiUseId || '—');
+      showMsg('ok', 'Configuración lista (demo). En producción, aquí se dispara validación SAT + timbrado.');
+    }
+
+    document.getElementById('btnReset').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      window.location.href = '/demo/wizard.html';
+    });
+  </script>
+</body>
+</html>

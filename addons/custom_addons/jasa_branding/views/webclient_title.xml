@@ -1,0 +1,7 @@
+<odoo>
+    <template id="jasa_inject_head_script" inherit_id="web.webclient_bootstrap">
+        <xpath expr="//head" position="inside">
+            <script type="text/javascript" src="/jasa_branding/static/src/js/title.js"></script>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JaSa Fiscal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+  <div class="max-w-5xl mx-auto px-6 py-12">
+    <header class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center font-bold">J</div>
+        <div>
+          <div class="text-xl font-semibold">JaSa Fiscal</div>
+          <div class="text-sm text-slate-300">Alta fiscal guiada + validación automática</div>
+        </div>
+      </div>
+      <a href="/demo/wizard.html" class="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-medium">
+        Empezar demo
+      </a>
+    </header>
+
+    <main class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+      <section class="rounded-3xl border border-white/10 bg-white/5 p-8">
+        <h1 class="text-3xl font-semibold leading-tight">
+          Un flujo fiscal que sí entiende la gente.
+        </h1>
+        <p class="mt-4 text-slate-300">
+          JaSa se ve y se siente como producto propio. El motor interno (ERP) queda oculto.
+        </p>
+
+        <div class="mt-8 flex gap-3">
+          <a href="/demo/wizard.html" class="px-5 py-3 rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white font-semibold">
+            Alta fiscal guiada
+          </a>
+          <button id="btnPing" class="px-5 py-3 rounded-2xl border border-white/15 hover:bg-white/10 font-semibold">
+            Probar conexión API
+          </button>
+        </div>
+
+        <pre id="out" class="mt-6 text-xs bg-black/40 border border-white/10 rounded-2xl p-4 overflow-auto"></pre>
+      </section>
+
+      <section class="rounded-3xl border border-white/10 bg-white/5 p-8">
+        <h2 class="text-xl font-semibold">Qué demuestra este demo</h2>
+        <ul class="mt-4 space-y-3 text-slate-300">
+          <li><span class="text-slate-100 font-medium">Marca JaSa:</span> sin UI de Odoo, sin “Powered by”.</li>
+          <li><span class="text-slate-100 font-medium">Wizard:</span> guía paso a paso (vende).</li>
+          <li><span class="text-slate-100 font-medium">Validación:</span> Régimen ↔ Uso CFDI con mensajes claros.</li>
+          <li><span class="text-slate-100 font-medium">Funcional:</span> guarda datos y muestra “Ficha fiscal”.</li>
+        </ul>
+
+        <div class="mt-8 rounded-2xl border border-emerald-400/20 bg-emerald-500/10 p-4 text-sm text-emerald-100">
+          Objetivo Chapala: que lo vean y digan “esto NO es Odoo, es JaSa”.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const out = document.getElementById('out');
+    document.getElementById('btnPing').addEventListener('click', async () => {
+      out.textContent = 'POST /api/jasa/api/ping ...';
+      try {
+        const r = await fetch('/api/jasa/api/ping', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: '{}'
+        });
+        const t = await r.text();
+        out.textContent = t;
+      } catch (e) {
+        out.textContent = String(e);
+      }
+    });
+  </script>
+</body>
+</html>

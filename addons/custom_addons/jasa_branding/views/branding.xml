@@ -1,0 +1,11 @@
+<odoo>
+    <record id="jasa_branding_params" model="ir.config_parameter">
+        <field name="key">web.base.url.freeze</field>
+        <field name="value">True</field>
+    </record>
+
+    <record id="jasa_branding_name" model="ir.config_parameter">
+        <field name="key">web.webclient.title</field>
+        <field name="value">JaSa ERP</field>
+    </record>
+</odoo>

@@ -1,19 +1,19 @@
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
 *.pyo
 *.pyd
+.pytest_cache/
+.mypy_cache/
 
-# Odoo
+# Odoo runtime (avoid committing generated runtime data)
+.odoo/
 *.log
-.odoo-cache/
 
-# VS Code
+# VSCode / IDE
 .vscode/
+.idea/
 
 # OS
 .DS_Store
 Thumbs.db
-
-# Docker
-.env
