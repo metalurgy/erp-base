@@ -50,7 +50,7 @@
   <div class="wrap">
     <div class="card">
       <h2>Alta fiscal guiada</h2>
-      <p class="sub">Demo: selecciona régimen y uso CFDI; JaSa valida y guarda ficha.</p>
+      <p class="sub">Completa los datos fiscales y valida la combinación antes de continuar.</p>
 
       <div class="grid">
         <div>
@@ -62,11 +62,11 @@
         </div>
         <div>
           <label for="rfc">RFC</label>
-          <input id="rfc" value="GASA840801PZ3" />
+          <input id="rfc" placeholder="XAXX010101000" />
         </div>
         <div>
           <label for="zip">Código postal</label>
-          <input id="zip" value="45599" />
+          <input id="zip" placeholder="00000" />
         </div>
         <div>
           <label for="regime">Régimen fiscal (SAT)</label>
@@ -85,12 +85,13 @@
       <div id="banner" class="msg" style="display:none"></div>
 
       <div class="bar">
-        <button class="btn primary" id="btnLoad">Cargar catálogos</button>
-        <button class="btn" id="btnValidate">Validar</button>
-        <button class="btn ok" id="btnSave">Guardar ficha</button>
+        <button class="btn ok" id="btnSave">Guardar y continuar</button>
       </div>
 
-      <div class="debug"><pre id="debug"></pre></div>
+      <details class="mt-4">
+        <summary class="text-xs text-slate-400 cursor-pointer">Ver registro técnico</summary>
+        <div class="debug mt-2"><pre id="debug"></pre></div>
+      </details>
     </div>
   </div>
 
@@ -104,6 +105,7 @@
   };
 
   const $ = (id) => document.getElementById(id);
+  let isValidCombination = false;
 
   function showBanner(kind, text) {
     const el = $("banner");
@@ -114,6 +116,10 @@
 
   function hideBanner() {
     $("banner").style.display = "none";
+  }
+
+  function updateSaveButton() {
+    $("btnSave").disabled = !isValidCombination;
   }
 
   function logLine(title, status, obj) {
@@ -156,10 +162,12 @@
 
   async function loadCatalogs() {
     hideBanner();
+    isValidCombination = false;
+    updateSaveButton();
 
     const pingOk = await ping();
     if (!pingOk) {
-      showBanner("bad", "No hay conexión con la API (ping falló). Revisa nginx proxy /api/.");
+      showBanner("bad", "No se pudo conectar con el servicio. Por favor intenta más tarde.");
       return;
     }
 
@@ -177,7 +185,7 @@
     fillSelect($("cfdi"), cfdi);
 
     if (!regimes.length) {
-      showBanner("bad", "No se pudieron cargar regímenes (items vacío). Revisa person_type y/o API.");
+      showBanner("bad", "No se pudieron cargar los catálogos fiscales. Por favor intenta más tarde.");
       return;
     }
 
@@ -190,26 +198,39 @@
     const cfdi_use_id = $("cfdi").value;
 
     if (!regime_id || !cfdi_use_id) {
-      showBanner("bad", "Selecciona Régimen y Uso CFDI antes de validar.");
+      isValidCombination = false;
+      updateSaveButton();
       return;
     }
 
-    const r = await jsonRpc(API.validate, { regime_id, cfdi_use_id });
+    const person_type = $("personType").value;
+    const r = await jsonRpc(API.validate, { person_type, regime_id, cfdi_use_id });
     logLine("VALIDATE", r.status, r.data);
 
     const ok = r.data?.result?.ok ?? r.data?.ok;
     const msg = r.data?.result?.message ?? r.data?.message ?? "";
-    if (ok) showBanner("ok", "OK: combinación válida.");
-    else showBanner("bad", msg || "Combinación inválida.");
+    if (ok) {
+      showBanner("ok", "OK: combinación válida.");
+      isValidCombination = true;
+    } else {
+      showBanner("bad", msg || "Combinación inválida.");
+      isValidCombination = false;
+    }
+    updateSaveButton();
   }
 
   async function save() {
     hideBanner();
 
+    if (!isValidCombination) {
+      showBanner("bad", "Valida la combinación antes de guardar.");
+      return;
+    }
+
     const payload = {
       person_type: $("personType").value,
       rfc: $("rfc").value,
-      zip: $("zip").value,
+      zip_code: $("zip").value,
       regime_id: $("regime").value,
       cfdi_use_id: $("cfdi").value,
     };
@@ -224,13 +245,46 @@
     logLine("SAVE", r.status, r.data);
 
     const ok = r.data?.result?.ok ?? r.data?.ok;
-    if (ok) showBanner("ok", "Ficha guardada (demo).");
-    else showBanner("bad", r.data?.result?.message || r.data?.message || "Error al guardar.");
+    const profile_id = r.data?.result?.profile_id ?? r.data?.profile_id;
+    if (ok) {
+      showBanner("ok", "Datos fiscales guardados correctamente.");
+      // Store in localStorage
+      const data = {
+        personType: payload.person_type,
+        rfc: payload.rfc,
+        zip: payload.zip_code,
+        regimeId: payload.regime_id,
+        cfdiUseId: payload.cfdi_use_id,
+        profileId: profile_id
+      };
+      localStorage.setItem('jasa_demo_onboarding', JSON.stringify(data));
+      // Redirect to done page
+      setTimeout(() => {
+        window.location.href = '/demo/done.html';
+      }, 1000);
+    } else {
+      showBanner("bad", r.data?.result?.message || r.data?.message || "Error al guardar.");
+    }
   }
 
-  $("btnLoad").addEventListener("click", loadCatalogs);
-  $("btnValidate").addEventListener("click", validate);
   $("btnSave").addEventListener("click", save);
+
+  // Auto-reload catalogs when person type changes
+  $("personType").addEventListener("change", () => {
+    $("regime").innerHTML = '<option value="">Selecciona...</option>';
+    isValidCombination = false;
+    updateSaveButton();
+    hideBanner();
+    loadCatalogs();
+  });
+
+  // Auto-validate when selections change
+  $("regime").addEventListener("change", validate);
+  $("cfdi").addEventListener("change", validate);
+
+  // Initial load and button state
+  updateSaveButton();
+  loadCatalogs();
 </script>
 </body>
 </html>

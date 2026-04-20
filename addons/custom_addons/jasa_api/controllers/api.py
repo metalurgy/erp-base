@@ -82,11 +82,14 @@ class JaSaApiController(http.Controller):
 
     @http.route("/jasa/api/save_fiscal_profile", type="json", auth="public", methods=["POST"], csrf=False)
     def save_fiscal_profile(self, **params):
+        # Public API contract: person_type, rfc, zip_code, regime_id, cfdi_use_id
         person_type = _norm_person_type(_pick(params, "person_type", "tipo_persona", default=""))
 
         rfc = (_pick(params, "rfc", "vat", default="") or "").strip().upper()
+        # Standardize on zip_code (accept zip for backward compatibility)
         zip_code = (_pick(params, "zip_code", "postal_code", "cp", "zip", default="") or "").strip()
 
+        # Public API uses regime_id, internally stored as regime_sat_id
         regime_id = (_pick(params, "regime_id", "regime", "regimen", default="") or "").strip()
         cfdi_use_id = (_pick(params, "cfdi_use_id", "cfdi_use", "uso_cfdi", default="") or "").strip()
 
@@ -112,11 +115,12 @@ class JaSaApiController(http.Controller):
         regime_name = _find_name(DEMO_REGIMES.get(person_type, []), regime_id) or regime_id
         cfdi_use_name = _find_name(DEMO_CFDI_USES, cfdi_use_id) or cfdi_use_id
 
+        # Map public regime_id to internal regime_sat_id
         vals = {
             "person_type": person_type,
             "rfc": rfc,
             "zip_code": zip_code,
-            "regime_sat_id": regime_id,
+            "regime_sat_id": regime_id,  # Intentional: regime_id → regime_sat_id
             "regime_sat_name": regime_name,
             "cfdi_use_id": cfdi_use_id,
             "cfdi_use_name": cfdi_use_name,

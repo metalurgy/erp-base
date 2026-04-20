@@ -1,16 +1,10 @@
 <odoo>
   <data noupdate="0">
-
-    <record id="cfdi_use_g01" model="erp.mx.cfdi.use">
-      <field name="allowed_regime_ids"
-             eval="[(6,0,[ref('erp_mx_base.fiscal_regime_601')])]"/>
-    </record>
-
     <record id="cfdi_use_g03" model="erp.mx.cfdi.use">
+      <field name="name">Gastos en general (JaSa TEST)</field>
       <field name="allowed_regime_ids"
              eval="[(6,0,[ref('erp_mx_base.fiscal_regime_601'),
                           ref('erp_mx_base.fiscal_regime_605')])]"/>
     </record>
-
   </data>
 </odoo>

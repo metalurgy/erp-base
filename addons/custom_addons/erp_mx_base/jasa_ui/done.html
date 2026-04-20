@@ -12,15 +12,15 @@
 
     <div class="mt-6 rounded-3xl border border-white/10 bg-white/5 p-10 text-center">
       <div class="mx-auto h-14 w-14 rounded-2xl bg-emerald-500/15 border border-emerald-400/20 flex items-center justify-center text-2xl">✓</div>
-      <h1 class="mt-6 text-2xl font-semibold">Listo</h1>
-      <p class="mt-2 text-slate-300">La ficha fiscal quedó configurada (demo) y JaSa validó la combinación.</p>
+      <h1 class="mt-6 text-2xl font-semibold">Configuración lista</h1>
+      <p class="mt-2 text-slate-300">La configuración fiscal quedó guardada y validada correctamente.</p>
 
       <div id="msg" class="mt-6 hidden rounded-2xl border px-4 py-3 text-sm text-left"></div>
 
       <div class="mt-8 text-left rounded-3xl border border-white/10 bg-black/30 p-6">
         <div class="flex items-center justify-between">
-          <div class="text-sm font-semibold">Resumen</div>
-          <div class="text-xs text-slate-400">Demo Chapala</div>
+          <div class="text-sm font-semibold">Resumen de configuración</div>
+          <div class="text-xs text-slate-400">JaSa Fiscal</div>
         </div>
 
         <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -47,13 +47,13 @@
         </div>
 
         <div class="mt-6 rounded-2xl border border-emerald-400/20 bg-emerald-500/10 p-4 text-sm text-emerald-100">
-          Siguiente paso: conectar catálogos reales y timbrado CFDI. El usuario ya no se equivoca en Régimen ↔ Uso CFDI.
+          JaSa valida automáticamente las combinaciones fiscales para evitar errores en la facturación.
         </div>
       </div>
 
       <div class="mt-8 flex flex-col md:flex-row justify-center gap-3">
         <a href="/demo/index.html" class="px-5 py-3 rounded-2xl bg-indigo-500 hover:bg-indigo-400 font-semibold">
-          Ver factura (simulada)
+          Volver al inicio
         </a>
         <a href="/demo/wizard.html" class="px-5 py-3 rounded-2xl border border-white/15 hover:bg-white/10 font-semibold">
           Editar ficha
@@ -107,7 +107,7 @@
       document.getElementById('f_zip').textContent = data.zip || '—';
       document.getElementById('f_regime').textContent = REGIME_LABELS[data.regimeId] || (data.regimeId || '—');
       document.getElementById('f_cfdiUse').textContent = CFDI_LABELS[data.cfdiUseId] || (data.cfdiUseId || '—');
-      showMsg('ok', 'Configuración lista (demo). En producción, aquí se dispara validación SAT + timbrado.');
+      showMsg('ok', 'Configuración fiscal guardada correctamente.');
     }
 
     document.getElementById('btnReset').addEventListener('click', () => {
